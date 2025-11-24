@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dozy Kids — Streetwear</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --black:#0b0b0b;
+      --white:#ffffff;
+      --charcoal:#111219;
+      --silver:#cfcfcf;
+      --muted:#9a9a9a;
+      --glass: rgba(255,255,255,0.06);
+      --accent:#111111;
+      --primary: #000000;
+      --radius:14px;
+      --max-width:1200px;
+      --ease: cubic-bezier(.2,.9,.3,1);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background: linear-gradient(180deg,#f6f6f6 0%, #efefef 100%);
+      color:var(--charcoal);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      -webkit-font-feature-settings: "liga" 0;
+    }
+    .container{max-width:var(--max-width);margin:0 auto;padding:0 20px}
+
+    /* NAV */
+    header{
+      position:sticky;
+      top:0;
+      z-index:1200;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(11,11,11,0.82), rgba(11,11,11,0.66));
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo-circle{
+      width:56px;height:56px;border-radius:50%;
+      background:linear-gradient(135deg,#0b0b0b,#222);
+      display:flex;align-items:center;justify-content:center;
+      border:1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 6px 20px rgba(10,10,10,0.18), inset 0 -6px 18px rgba(255,255,255,0.02);
+      padding:8px;
+    }
+    .logo-circle span{
+      font-family: "Playfair Display", serif;
+      color:var(--white);
+      font-size:14px;
+      line-height:1;
+      text-align:center;
+    }
+    .brand h1{margin:0;font-family:Playfair Display,serif;font-size:18px;color:var(--white)}
+    nav .nav-actions{display:flex;gap:12px;align-items:center}
+    .btn{
+      background:var(--white);
+      color:var(--black);
+      padding:10px 14px;
+      border-radius:12px;
+      border:none;
+      font-weight:700;
+      cursor:pointer;
+      font-size:14px;
+      transition:transform .14s var(--ease), box-shadow .14s var(--ease);
+      box-shadow: 0 6px 18px rgba(10,10,10,0.06);
+    }
+    .btn:active{transform:translateY(1px)}
+    .btn.small{padding:7px 10px;font-weight:600;border-radius:10px}
+    .btn.ghost{
+      background:transparent;color:rgba(255,255,255,0.92);
+      border:1px solid rgba(255,255,255,0.08);
+      box-shadow:none;
+    }
+    .cart{position:relative}
+    .cart .count{
+      position:absolute;right:-8px;top:-8px;background:#ff3b30;color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:12px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+    }
+
+    /* HERO */
+    .hero{
+      position:relative;min-height:68vh;display:flex;align-items:center;justify-content:center;padding:40px 0;margin:0;overflow:hidden;
+      border-bottom-left-radius:24px;border-bottom-right-radius:24px;
+    }
+    /* nice layered background with subtle pattern + image */
+    .hero::before{
+      content:"";
+      position:absolute;inset:0;
+      background:
+        linear-gradient(180deg, rgba(4,4,4,0.56), rgba(4,4,4,0.38)),
+        url('/mnt/data/3830a7b5-974c-407d-b048-60a63b2cb8c6.png') center/cover no-repeat;
+      filter:brightness(0.55) saturate(0.85);
+      z-index:0;
+    }
+    .hero-inner{
+      position:relative;z-index:2;display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;max-width:1150px;width:100%;padding:36px 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:18px;
+      box-shadow: 0 18px 60px rgba(3,3,3,0.35);
+      backdrop-filter: blur(6px);
+      border:1px solid rgba(255,255,255,0.04);
+    }
+    .hero-copy h2{
+      font-family:Playfair Display,serif;font-size:56px;margin:0 0 12px;color:var(--white);letter-spacing:0.4px;
+      text-shadow: 0 8px 36px rgba(0,0,0,0.55);
+    }
+    .hero-copy p{font-size:16px;color:rgba(255,255,255,0.88);max-width:520px;margin:0 0 18px}
+    .hero-cta{display:flex;gap:14px}
+    .hero-visual{height:380px;border-radius:12px;overflow:hidden;box-shadow: 0 20px 50px rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.04)}
+    .hero-visual img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* SECTIONS */
+    .section{padding:44px 0}
+    .section h3{font-family:Playfair Display,serif;font-size:26px;margin:0 0 18px}
+    .subtle{color:var(--muted);font-size:15px}
+
+    /* GRID & CARDS */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,250,250,0.98));
+      border-radius:14px;padding:14px;border:1px solid rgba(16,16,16,0.04);
+      display:flex;flex-direction:column;gap:12px;transition:transform .28s var(--ease), box-shadow .28s var(--ease);
+      cursor:default;overflow:hidden;
+    }
+    .card:hover{transform:translateY(-8px);box-shadow:0 24px 60px rgba(10,10,10,0.08)}
+    .card .thumb{height:280px;border-radius:10px;overflow:hidden;background:#f3f3f3}
+    .card .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s var(--ease)}
+    .card:hover .thumb img{transform:scale(1.04)}
+    .card h4{margin:0;font-size:16px}
+    .card .meta{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .price{font-weight:800}
+    .card .actions{display:flex;gap:8px;align-items:center}
+    .quick{
+      background:transparent;border:1px solid rgba(16,16,16,0.06);padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:700;
+      transition:background .12s var(--ease), transform .12s var(--ease);
+    }
+    .quick:hover{transform:translateY(-2px);background:rgba(0,0,0,0.03)}
+
+    /* labels on cards */
+    .tag{
+      position:absolute;left:14px;top:14px;background:#000;color:#fff;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.28);
+    }
+    .card-wrap{position:relative}
+
+    /* MODAL */
+    .modal-backdrop{
+      position:fixed;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.48), rgba(0,0,0,0.6));
+      display:none;align-items:center;justify-content:center;z-index:2000;padding:28px;
+      transition:opacity .22s var(--ease);
+    }
+    .modal-backdrop.show{display:flex}
+    .modal{
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,250,250,0.98));
+      width:min(980px,98%);max-height:92vh;border-radius:16px;overflow:auto;display:flex;gap:20px;padding:18px;position:relative;
+      box-shadow: 0 30px 90px rgba(2,2,2,0.6);
+      transform: translateY(10px);
+      animation: modalIn .28s var(--ease) forwards;
+    }
+    @keyframes modalIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+    .modal .left{flex:1;min-width:320px}
+    .modal .right{flex:1.1;padding:8px 4px;display:flex;flex-direction:column;gap:12px}
+    .modal .thumb{height:420px;border-radius:10px;overflow:hidden;background:#fafafa}
+    .modal .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .close{
+      position:absolute;right:14px;top:14px;background:transparent;border:0;font-size:22px;cursor:pointer;padding:8px;border-radius:8px;color:var(--muted)
+    }
+    .modal h3{margin:6px 0 0;font-size:20px}
+    .modal .price{font-size:20px;color:var(--primary)}
+    .meta-row{display:flex;gap:12px;align-items:center;margin-top:8px}
+    .select, input[type="number"]{padding:10px;border-radius:10px;border:1px solid #e6e6e6;font-weight:600}
+    .add-row{display:flex;gap:10px;align-items:center;margin-top:10px}
+    .add-row .btn{min-width:140px}
+
+    /* FOOTER */
+    footer{background:var(--black);color:var(--white);padding:36px 0;margin-top:32px;border-top-left-radius:24px;border-top-right-radius:24px}
+    .footer-grid{display:flex;gap:40px;flex-wrap:wrap}
+
+    /* SMALL */
+    @media (max-width:1000px){
+      .hero-inner{grid-template-columns:1fr 360px}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .hero-copy h2{font-size:44px}
+    }
+    @media (max-width:720px){
+      .hero-inner{grid-template-columns:1fr;gap:18px;padding:20px}
+      .hero{min-height:60vh}
+      .hero-copy h2{font-size:32px}
+      .grid{grid-template-columns:1fr}
+      .modal{flex-direction:column;padding:14px}
+      .modal .thumb{height:340px}
+      .modal .left{order:0}
+      .brand h1{font-size:15px}
+    }
+
+    /* utility */
+    .muted{color:var(--muted)}
+    a.reset{color:inherit;text-decoration:none}
+    .visually-hidden{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav" role="navigation" aria-label="Main navigation">
+      <div class="brand">
+        <div class="logo-circle" aria-hidden="true"><span>Dozy<br/>Kids</span></div>
+        <div>
+          <h1>Dozy Kids</h1>
+          <div style="font-size:12px;color:rgba(255,255,255,0.72)">Streetwear · T-Shirts · Hoodies</div>
+        </div>
+      </div>
+
+      <div class="nav-actions" aria-hidden="false">
+        <button class="btn ghost small" onclick="scrollToSection('shop')">Shop</button>
+        <button class="btn small" onclick="scrollToSection('about')">About</button>
+        <div class="cart" aria-live="polite" aria-atomic="true">
+          <button class="btn small" id="cartBtn" aria-label="Open cart">Cart</button>
+          <div class="count" id="cartCount">0</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-inner" role="region" aria-label="Hero">
+        <div class="hero-copy">
+          <h2 id="hero-heading">Clean Monochrome Streetwear</h2>
+          <p>Minimal design. Premium materials. Everyday staples and statement fits — made for kids who keep it cool.</p>
+          <div class="hero-cta">
+            <button class="btn" onclick="scrollToSection('shop')">Shop Now</button>
+            <button class="btn ghost" onclick="scrollToSection('collections')">Collections</button>
+          </div>
+          <div style="margin-top:18px;color:rgba(255,255,255,0.85)" class="subtle">Free shipping over ₱2,500 · New drop every month</div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <img src="test.jpg" alt="">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="shop" aria-labelledby="shop-heading">
+      <h3 id="shop-heading">Featured Products</h3>
+      <div class="subtle" style="margin-bottom:12px">Limited restocks — sizes sell out fast.</div>
+
+      <div class="grid" id="productGrid">
+        <!-- Product template repeated; you can generate via server later -->
+        <div class="card-wrap">
+          <div class="card" data-sku="DK-TSHIRT-BW" tabindex="0">
+            <div class="thumb"><img src="/mnt/data/3830a7b5-974c-407d-b048-60a63b2cb8c6.png" alt="Dozy Logo Tee — White"></div>
+            <h4>Dozy Logo Tee — White</h4>
+            <div class="meta"><div class="price">₱899</div><div class="actions"><button class="quick" onclick="openQuickView(event,this)">Quick view</button><button class="btn" onclick="addToCart('DK-TSHIRT-BW')">Add</button></div></div>
+          </div>
+        </div>
+
+        <div class="card-wrap">
+          <div class="card" data-sku="DK-HOODIE-BK" tabindex="0">
+            <div class="thumb"><img src="/mnt/data/3830a7b5-974c-407d-b048-60a63b2cb8c6.png" alt="Dozy Kids Hoodie — Black"></div>
+            <h4>Dozy Kids Hoodie — Black</h4>
+            <div class="meta"><div class="price">₱1,599</div><div class="actions"><button class="quick" onclick="openQuickView(event,this)">Quick view</button><button class="btn" onclick="addToCart('DK-HOODIE-BK')">Add</button></div></div>
+          </div>
+        </div>
+
+        <div class="card-wrap">
+          <div class="card" data-sku="DK-TSHIRT-GRAY" tabindex="0">
+            <div class="thumb"><img src="/mnt/data/3830a7b5-974c-407d-b048-60a63b2cb8c6.png" alt="Dozy Script Tee — Grey"></div>
+            <h4>Dozy Script Tee — Grey</h4>
+            <div class="meta"><div class="price">₱949</div><div class="actions"><button class="quick" onclick="openQuickView(event,this)">Quick view</button><button class="btn" onclick="addToCart('DK-TSHIRT-GRAY')">Add</button></div></div>
+          </div>
+        </div>
+
+        <div class="card-wrap">
+          <div class="card" data-sku="DK-TSHIRT-BW-2" tabindex="0">
+            <div class="thumb"><img src="/mnt/data/3830a7b5-974c-407d-b048-60a63b2cb8c6.png" alt="Dozy Logo Tee — White (Oversized)"></div>
+            <h4>Dozy Logo Tee — White (Oversized)</h4>
+            <div class="meta"><div class="price">₱999</div><div class="actions"><button class="quick" onclick="openQuickView(event,this)">Quick view</button><button class="btn" onclick="addToCart('DK-TSHIRT-BW-2')">Add</button></div></div>
+          </div>
+        </div>
+
+        <div class="card-wrap">
+          <div class="card" data-sku="DK-HOODIE-GLD" tabindex="0">
+            <div class="thumb"><img src="/mnt/data/3830a7b5-974c-407d-b048-60a63b2cb8c6.png" alt="Chain Cross Hoodie — Charcoal"></div>
+            <h4>Chain Cross Hoodie — Charcoal</h4>
+            <div class="meta"><div class="price">₱1,799</div><div class="actions"><button class="quick" onclick="openQuickView(event,this)">Quick view</button><button class="btn" onclick="addToCart('DK-HOODIE-GLD')">Add</button></div></div>
+          </div>
+        </div>
+
+        <div class="card-wrap">
+          <div class="card" data-sku="DK-TSHIRT-LTD" tabindex="0">
+            <div class="thumb"><img src="/mnt/data/3830a7b5-974c-407d-b048-60a63b2cb8c6.png" alt="Limited Release Tee — Black"></div>
+            <h4>Limited Release Tee — Black</h4>
+            <div class="meta"><div class="price">₱1,199</div><div class="actions"><button class="quick" onclick="openQuickView(event,this)">Quick view</button><button class="btn" onclick="addToCart('DK-TSHIRT-LTD')">Add</button></div></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <h3 id="about-heading">About Dozy Kids</h3>
+      <p style="max-width:800px;color:var(--charcoal);line-height:1.6">Dozy Kids is a modern streetwear label focused on clean monochrome designs and high-quality materials. We craft tees and hoodies that are minimal, bold, and comfortable — perfect for everyday wear and statement fits. Follow us on Facebook and Instagram for drops and restocks.</p>
+    </section>
+
+  </main>
+
+  <!-- Modal quick view -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document" aria-labelledby="modalTitle" tabindex="-1">
+      <div class="left">
+        <div class="thumb"><img id="modalImg" src="/mnt/data/3830a7b5-974c-407d-b048-60a63b2cb8c6.png" alt="product image"></div>
+      </div>
+      <div class="right">
+        <button class="close" id="modalClose" aria-label="Close product quick view">✕</button>
+        <h3 id="modalTitle">Product Title</h3>
+        <p id="modalPrice" class="price" style="margin-top:2px">₱999</p>
+        <p id="modalDesc" style="color:var(--charcoal);line-height:1.5;margin-top:8px" class="muted">High-quality cotton. Screen-printed logo. Available in sizes S–XL. Model is 5'9" and wearing size M.</p>
+
+        <div class="meta-row" style="margin-top:8px">
+          <div>
+            <label for="sizeSelect" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px">Size</label>
+            <select id="sizeSelect" class="select" aria-label="Select size">
+              <option value="S">S</option>
+              <option value="M" selected>M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="colorSelect" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px">Color</label>
+            <select id="colorSelect" class="select" aria-label="Select color">
+              <option value="White">White</option>
+              <option value="Black">Black</option>
+              <option value="Grey">Grey</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;display:flex;align-items:center;gap:12px">
+          <label for="qty" style="font-weight:700">Qty</label>
+          <input id="qty" type="number" value="1" min="1" style="width:88px;padding:10px;border-radius:10px;border:1px solid #e6e6e6">
+          <div style="flex:1"></div>
+          <button class="btn" id="modalAddBtn">Add to cart</button>
+        </div>
+
+        <div style="margin-top:12px;color:var(--muted);font-size:13px">This is a demo — in a real store these controls would be connected to inventory and a cart endpoint.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap">
+      <div style="min-width:220px">
+        <h4 style="margin:0;font-family:Playfair Display,serif;color:#fff">Dozy Kids</h4>
+        <div style="color:var(--silver);margin-top:8px">Streetwear label — T-Shirts & Hoodies</div>
+      </div>
+      <div style="text-align:right;min-width:180px">
+        <div style="color:var(--silver)">Follow — Facebook · Instagram</div>
+        <div style="margin-top:8px;color:var(--silver);font-size:13px">© Dozy Kids — All rights reserved</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // small cart demo
+    let cart = {};
+    let currentSku = null;
+
+    // utility: update cart count display
+    function updateCartCount(){
+      const count = Object.values(cart).reduce((a,b)=>a+b,0);
+      document.getElementById('cartCount').innerText = count;
+    }
+
+    function addToCart(sku, qty = 1, meta = {}){
+      if(!sku) return;
+      cart[sku] = cart[sku] || { qty: 0, meta: {} };
+      cart[sku].qty += Number(qty || 1);
+      // store some meta for demonstration
+      cart[sku].meta = Object.assign(cart[sku].meta || {}, meta);
+      updateCartCount();
+      // tiny feedback
+      const cartBtn = document.getElementById('cartBtn');
+      cartBtn.animate([{ transform: 'translateY(-4px)' }, { transform: 'translateY(0)' }], { duration:180, easing:'ease-out' });
+    }
+
+    // open quick view
+    function openQuickView(e, btn){
+      const card = btn.closest('.card');
+      if(!card) return;
+      const title = card.querySelector('h4').innerText;
+      const price = card.querySelector('.price').innerText;
+      const img = card.querySelector('img').src;
+      currentSku = card.dataset.sku || null;
+
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalPrice').innerText = price;
+      document.getElementById('modalImg').src = img;
+      document.getElementById('modalDesc').innerText = (card.dataset.desc || 'High-quality cotton. Screen-printed logo. Available in sizes S–XL.');
+      // reset options
+      document.getElementById('qty').value = 1;
+      document.getElementById('sizeSelect').value = 'M';
+      document.getElementById('colorSelect').value = 'White';
+
+      showModal();
+    }
+
+    // modal open/close with accessibility niceties
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modal = modalBackdrop.querySelector('.modal');
+    const modalClose = document.getElementById('modalClose');
+    const modalAddBtn = document.getElementById('modalAddBtn');
+
+    function showModal(){
+      modalBackdrop.classList.add('show');
+      modalBackdrop.setAttribute('aria-hidden', 'false');
+      // disable page scroll
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+      // move focus to modal
+      setTimeout(()=> modal.focus(), 160);
+      // trap focus simply by listening to focusin
+      document.addEventListener('focus', trapFocus, true);
+    }
+
+    function closeModal(){
+      modalBackdrop.classList.remove('show');
+      modalBackdrop.setAttribute('aria-hidden', 'true');
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      document.removeEventListener('focus', trapFocus, true);
+      // return focus to previously focused element - simple fallback to body
+      document.getElementById('cartBtn').focus();
+    }
+
+    function trapFocus(e){
+      // basic focus trap — keep focus inside modal when open
+      if(!modalBackdrop.classList.contains('show')) return;
+      if(!modal.contains(e.target)){
+        e.stopPropagation();
+        modal.focus();
+      }
+    }
+
+    modalBackdrop.addEventListener('click', function(e){
+      if(e.target === this) closeModal();
+    });
+    modalClose.addEventListener('click', closeModal);
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape') closeModal();
+      // quick add with keyboard
+      if(e.key === 'Enter' && modalBackdrop.classList.contains('show') && document.activeElement === modalAddBtn){
+        modalAddBtn.click();
+      }
+    });
+
+    // Add from modal: read size/color/qty and add
+    modalAddBtn.addEventListener('click', function(){
+      const qty = Number(document.getElementById('qty').value || 1);
+      const size = document.getElementById('sizeSelect').value;
+      const color = document.getElementById('colorSelect').value;
+      addToCart(currentSku, qty, { size, color });
+      closeModal();
+    });
+
+    // wire up card add buttons (existing inline addToCart uses only sku)
+    // keep the original signature working
+    window.addToCart = function(sku){
+      addToCart(sku, 1, {});
+    };
+
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+
+    // minor accessibility: allow Enter on card (open quick view)
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('keydown', (e) => {
+        if(e.key === 'Enter') {
+          const btn = card.querySelector('.quick');
+          if(btn) btn.click();
+        }
+      });
+    });
+
+    // small demo: prefill some dataset desc for a product (optional)
+    const firstCard = document.querySelector('.card[data-sku="DK-TSHIRT-BW"]');
+    if(firstCard) firstCard.dataset.desc = "Classic tee with embroidered Dozy Kids badge. 100% combed cotton, comfortable fit.";
+
+    // ensure initial cart count
+    updateCartCount();
+  </script>
+</body>
+</html>
